@@ -33,3 +33,25 @@ model Profile {
   resumeUrl       String?
   updatedAt       DateTime @updatedAt
 }
+
+// A named, admin-manageable grouping for skills (e.g. "QA & Testing").
+model SkillCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  order     Int      @default(0)
+  skills    Skill[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Individual skill, belongs to exactly one category.
+model Skill {
+  id         String        @id @default(cuid())
+  name       String
+  order      Int           @default(0)
+  isActive   Boolean       @default(true)
+  categoryId String
+  category   SkillCategory @relation(fields: [categoryId], references: [id])
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+}
