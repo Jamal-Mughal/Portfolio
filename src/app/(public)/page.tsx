@@ -1,20 +1,14 @@
-﻿import { prisma } from "@/lib/prisma";
+﻿import { getPortfolioData } from "@/lib/data/portfolio";
+import { getActiveTemplate } from "@/lib/templates/resolver";
+import Template1 from "@/components/templates/template-1";
 
 export default async function Home() {
-  const profileCount = await prisma.profile.count();
+  const data = await getPortfolioData();
+  const activeTemplate = getActiveTemplate();
 
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center bg-background px-6 text-center">
-      <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-        Jamal <span className="text-accent">Mughal</span>
-      </h1>
-      <p className="mt-3 max-w-md text-base text-muted">
-        Portfolio site under construction — public sections and admin
-        dashboard coming soon.
-      </p>
-      <p className="mt-6 text-sm text-muted">
-        (Debug check — Profile rows in database: {profileCount})
-      </p>
-    </main>
-  );
+  if (activeTemplate === "template-1") {
+    return <Template1 data={data} />;
+  }
+
+  return <Template1 data={data} />;
 }

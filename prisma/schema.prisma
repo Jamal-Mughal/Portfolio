@@ -55,3 +55,36 @@ model Skill {
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
 }
+
+// Work experience entry. Ordered manually via `order`, newest/most relevant first.
+model Experience {
+  id          String    @id @default(cuid())
+  company     String
+  role        String
+  location    String?
+  startDate   DateTime
+  endDate     DateTime?
+  isCurrent   Boolean   @default(false)
+  description String?   @db.Text
+  highlights  String[]
+  order       Int       @default(0)
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// Portfolio project / case study. One project record, rendered by all templates.
+model Project {
+  id           String   @id @default(cuid())
+  title        String
+  description  String?  @db.Text
+  highlights   String[]
+  techStack    String[]
+  imageUrl     String?
+  liveUrl      String?
+  repoUrl      String?
+  order        Int      @default(0)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
