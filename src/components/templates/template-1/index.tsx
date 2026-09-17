@@ -5,6 +5,7 @@ import AboutSection from "./AboutSection";
 import SkillsSection from "./SkillsSection";
 import ExperienceSection from "./ExperienceSection";
 import ProjectsSection from "./ProjectsSection";
+import EducationSection from "./EducationSection";
 import ContactSection from "./ContactSection";
 
 export default function Template1({ data }: { data: PortfolioData }) {
@@ -17,6 +18,7 @@ export default function Template1({ data }: { data: PortfolioData }) {
         <SkillsSection skillCategories={data.skillCategories} />
         <ExperienceSection experiences={data.experiences} />
         <ProjectsSection projects={data.projects} />
+        <EducationSection education={data.education} />
         <ContactSection profile={data.profile} />
       </main>
     </>

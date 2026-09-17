@@ -157,11 +157,52 @@ async function seedProjects() {
   }
 }
 
+const education = [
+  {
+    degree: "Bachelor of Science in Information Technology (BSIT)",
+    institution: "University of Education",
+    location: "Lahore",
+    startYear: 2021,
+    endYear: 2025,
+    order: 1,
+  },
+  {
+    degree: "DAE — Electrical Engineering",
+    institution: "Govt. College of Technology",
+    location: "Jhang",
+    startYear: 2017,
+    endYear: 2020,
+    order: 2,
+  },
+  {
+    degree: "Matriculation (Science)",
+    institution: "Govt. Boys High School",
+    location: "Jhang",
+    startYear: 2015,
+    endYear: 2017,
+    order: 3,
+  },
+];
+
+async function seedEducation() {
+  for (const edu of education) {
+    const existing = await prisma.education.findFirst({
+      where: { degree: edu.degree, institution: edu.institution },
+    });
+    if (!existing) {
+      await prisma.education.create({ data: edu });
+    } else {
+      await prisma.education.update({ where: { id: existing.id }, data: edu });
+    }
+  }
+}
+
 async function main() {
   await seedProfile();
   await seedSkills();
   await seedExperience();
   await seedProjects();
+  await seedEducation();
   console.log("Seeding complete.");
 }
 

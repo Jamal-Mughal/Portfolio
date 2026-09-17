@@ -1,4 +1,4 @@
-﻿import type { Profile, SkillCategory, Skill, Experience, Project } from "@/generated/prisma/client";
+﻿import type { Profile, SkillCategory, Skill, Experience, Project, Education } from "@/generated/prisma/client";
 
 export type SkillCategoryWithSkills = SkillCategory & { skills: Skill[] };
 
@@ -7,4 +7,5 @@ export type PortfolioData = {
   skillCategories: SkillCategoryWithSkills[];
   experiences: Experience[];
   projects: Project[];
+  education: Education[];
 };
