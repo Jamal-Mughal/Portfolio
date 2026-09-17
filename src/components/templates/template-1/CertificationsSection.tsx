@@ -12,7 +12,10 @@ export default function CertificationsSection({
       <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">Certifications</h2>
       <div className="mt-8 flex flex-col gap-4">
         {certifications.map((cert) => (
-          <div key={cert.id} className="rounded-lg border border-border bg-card p-6">
+          <div
+            key={cert.id}
+            className="group rounded-xl border border-border bg-card p-6 shadow-sm shadow-black/10 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lg hover:shadow-accent/5"
+          >
             <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
               <h3 className="text-base font-medium text-foreground">{cert.name}</h3>
               <span className="text-sm text-muted">{cert.year}</span>
