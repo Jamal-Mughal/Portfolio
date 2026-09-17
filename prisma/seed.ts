@@ -197,12 +197,35 @@ async function seedEducation() {
   }
 }
 
+const certifications = [
+  {
+    name: "Web Development Course",
+    issuer: "Nexskill Arfa",
+    year: 2023,
+    order: 1,
+  },
+];
+
+async function seedCertifications() {
+  for (const cert of certifications) {
+    const existing = await prisma.certification.findFirst({
+      where: { name: cert.name, issuer: cert.issuer },
+    });
+    if (!existing) {
+      await prisma.certification.create({ data: cert });
+    } else {
+      await prisma.certification.update({ where: { id: existing.id }, data: cert });
+    }
+  }
+}
+
 async function main() {
   await seedProfile();
   await seedSkills();
   await seedExperience();
   await seedProjects();
   await seedEducation();
+  await seedCertifications();
   console.log("Seeding complete.");
 }
 
