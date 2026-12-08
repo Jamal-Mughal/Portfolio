@@ -20,7 +20,7 @@ model AdminUser {
   updatedAt    DateTime @updatedAt
 }
 
-// Singleton — exactly one row ever exists. Powers Hero/About/Contact sections.
+// Singleton - exactly one row ever exists. Powers Hero/About/Contact sections.
 model Profile {
   id              String   @id @default(cuid())
   name            String
@@ -75,18 +75,20 @@ model Experience {
 
 // Portfolio project / case study. One project record, rendered by all templates.
 model Project {
-  id           String   @id @default(cuid())
+  id           String       @id @default(cuid())
   title        String
-  description  String?  @db.Text
+  slug         String?      @unique
+  description  String?      @db.Text
   highlights   String[]
   techStack    String[]
+  technologies Technology[]
   imageUrl     String?
   liveUrl      String?
   repoUrl      String?
-  order        Int      @default(0)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  order        Int          @default(0)
+  isActive     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
 }
 
 // Education entry. Ordered manually, most recent/relevant first.
@@ -105,15 +107,57 @@ model Education {
 
 // Certification / training course entry.
 model Certification {
-  id           String   @id @default(cuid())
-  name         String
-  issuer       String
-  year         Int
+  id            String   @id @default(cuid())
+  name          String
+  issuer        String
+  year          Int?
+  status        String   @default("CERTIFIED")
+  description   String?  @db.Text
   credentialUrl String?
-  order        Int      @default(0)
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  order         Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+// A named grouping for technologies/tools (e.g. "Development").
+model TechCategory {
+  id           String       @id @default(cuid())
+  name         String       @unique
+  order        Int          @default(0)
+  technologies Technology[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+// Individual technology/tool. Belongs to exactly one category.
+model Technology {
+  id          String       @id @default(cuid())
+  name        String
+  description String?      @db.Text
+  order       Int          @default(0)
+  isActive    Boolean      @default(true)
+  categoryId  String
+  category    TechCategory @relation(fields: [categoryId], references: [id])
+  projects    Project[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+// Blog post. Empty until real articles are added - public page shows a
+// professional empty state instead of fake content.
+model BlogPost {
+  id            String    @id @default(cuid())
+  title         String
+  slug          String    @unique
+  excerpt       String?   @db.Text
+  content       String?   @db.Text
+  coverImageUrl String?
+  publishedAt   DateTime?
+  isPublished   Boolean   @default(false)
+  order         Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
 }
 
 // Visitor-submitted contact form messages. Admin will review these later (Phase 7+).

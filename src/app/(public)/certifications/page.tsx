@@ -5,8 +5,9 @@ import CertificationsSection from "@/components/templates/template-1/Certificati
 export default async function CertificationsPage() {
   const data = await getPortfolioData();
   return (
-    <PageShell profile={data.profile}>
+    <PageShell profile={data.profile} skillCategories={data.skillCategories}>
       <CertificationsSection certifications={data.certifications} />
     </PageShell>
   );
 }
+

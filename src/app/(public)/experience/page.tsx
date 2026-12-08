@@ -5,8 +5,9 @@ import ExperienceSection from "@/components/templates/template-1/ExperienceSecti
 export default async function ExperiencePage() {
   const data = await getPortfolioData();
   return (
-    <PageShell profile={data.profile}>
+    <PageShell profile={data.profile} skillCategories={data.skillCategories}>
       <ExperienceSection experiences={data.experiences} />
     </PageShell>
   );
 }
+

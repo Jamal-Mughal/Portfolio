@@ -1,25 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  /* Base surface colors */
   --background: #0a0e14;
   --foreground: #e6e9ef;
   --surface: #111722;
   --surface-elevated: #161d2b;
-  --border: #232b3a;
-
-  /* Card surface - slightly elevated, used for content cards across all sections */
-  --card: #121926;
+  --card: #131a26;
   --card-foreground: #e6e9ef;
-
-  /* Brand accent - teal, used sparingly for emphasis */
+  --border: #232b3a;
   --accent: #2dd4bf;
+  --accent-secondary: #38bdf8;
   --accent-foreground: #04211d;
-
-  /* Muted/secondary text */
   --muted: #8a93a6;
-
-  /* Semantic states */
   --success: #34d399;
   --warning: #fbbf24;
   --danger: #f87171;
@@ -31,16 +23,13 @@
     --foreground: #14181f;
     --surface: #f7f8fa;
     --surface-elevated: #ffffff;
-    --border: #e4e7ec;
-
     --card: #ffffff;
     --card-foreground: #14181f;
-
+    --border: #e4e7ec;
     --accent: #0d9488;
+    --accent-secondary: #0284c7;
     --accent-foreground: #ffffff;
-
     --muted: #64748b;
-
     --success: #059669;
     --warning: #d97706;
     --danger: #dc2626;
@@ -52,48 +41,169 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-border: var(--border);
-
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
-
+  --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
   --color-accent-foreground: var(--accent-foreground);
-
   --color-muted: var(--muted);
-
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-danger: var(--danger);
-
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background:
-    radial-gradient(ellipse 900px 500px at 50% -10%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
-    var(--background);
-  background-attachment: fixed;
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-}
-
-* {
+html {
   scroll-behavior: smooth;
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 40%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(500px circle at 15% 20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(600px circle at 85% 75%, color-mix(in srgb, var(--accent-secondary) 14%, transparent), transparent 60%);
+  filter: blur(40px);
+  animation: drift 24s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(4%, -3%) scale(1.08); }
+  100% { transform: translate(-3%, 4%) scale(1); }
+}
+
+.tech-glyphs {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tech-glyphs span {
+  position: absolute;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: float-glyph 18s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes float-glyph {
+  0%   { transform: translateY(0); opacity: 0; }
+  10%  { opacity: 0.5; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-120px); opacity: 0; }
+}
+
+.tech-network {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.5; }
+  50%      { opacity: 0.95; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .tech-glyphs span,
+  .animate-spin-slow,
+  .animate-pulse-slow {
+    animation: none;
   }
 }
 
+.text-gradient-accent {
+  background-image: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out both;
+  animation: fade-in-up 0.7s ease-out both;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.avatar-shine-bar {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 45%;
+  height: 240%;
+  transform: translate(-50%, -50%) rotate(35deg) translate(-170%, 170%);
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 35%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.group:hover .avatar-shine-bar {
+  animation: avatar-shine-sweep 1.6s ease-in-out;
+}
+
+@keyframes avatar-shine-sweep {
+  0%   { transform: translate(-50%, -50%) rotate(35deg) translate(-170%, 170%); opacity: 0; }
+  15%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { transform: translate(-50%, -50%) rotate(35deg) translate(170%, -170%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-shine-bar { display: none; }
 }

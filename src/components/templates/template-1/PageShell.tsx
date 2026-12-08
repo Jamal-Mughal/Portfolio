@@ -1,22 +1,31 @@
-﻿import type { ReactNode } from "react";
-import type { PortfolioData } from "@/types/portfolio";
-import Navbar from "./Navbar";
+﻿import Navbar from "./Navbar";
 import Footer from "./Footer";
+import TechGlyphs from "./TechGlyphs";
+import NetworkBackground from "./NetworkBackground";
+import TopFrame from "./TopFrame";
+import BackButton from "./BackButton";
+import BackToTop from "./BackToTop";
+import type { PortfolioData } from "@/types/portfolio";
 
 export default function PageShell({
   profile,
+  skillCategories,
   children,
 }: {
   profile: PortfolioData["profile"];
-  children: ReactNode;
+  skillCategories?: PortfolioData["skillCategories"];
+  children: React.ReactNode;
 }) {
   return (
     <>
+      <TechGlyphs />
+      <NetworkBackground />
+      <TopFrame />
       <Navbar profile={profile} />
-      <main className="flex flex-1 flex-col items-center bg-background">
-        {children}
-      </main>
-      <Footer profile={profile} />
+      <BackButton />
+      <main className="flex min-h-screen flex-col items-center">{children}</main>
+      <Footer profile={profile} skillCategories={skillCategories} />
+      <BackToTop />
     </>
   );
 }

@@ -1,12 +1,16 @@
-﻿import type { Profile, SkillCategory, Skill, Experience, Project, Education, Certification } from "@/generated/prisma/client";
+﻿import type { Profile, SkillCategory, Skill, Experience, Project, Education, Certification, TechCategory, Technology, BlogPost } from "@/generated/prisma/client";
 
 export type SkillCategoryWithSkills = SkillCategory & { skills: Skill[] };
+export type TechCategoryWithTechnologies = TechCategory & { technologies: Technology[] };
+export type ProjectWithTechnologies = Project & { technologies: Technology[] };
 
 export type PortfolioData = {
   profile: Profile | null;
   skillCategories: SkillCategoryWithSkills[];
   experiences: Experience[];
-  projects: Project[];
+  projects: ProjectWithTechnologies[];
   education: Education[];
   certifications: Certification[];
+  techCategories: TechCategoryWithTechnologies[];
+  blogPosts: BlogPost[];
 };
